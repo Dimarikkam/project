@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elena Sorokina — Permanent Makeup Artist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F2EC;
+    --warm-white: #FBF8F4;
+    --blush: #D4A89A;
+    --rose: #B8735A;
+    --deep: #2C1F1A;
+    --taupe: #8B7355;
+    --light-taupe: #C4B5A0;
+    --gold: #C9A96E;
+    --text: #3D2B22;
+    --muted: #9B8675;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* CURSOR */
+  body { cursor: none; }
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid var(--rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s cubic-bezier(.25,.46,.45,.94), opacity 0.2s;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(247,242,236,0.95);
+    backdrop-filter: blur(12px);
+    padding: 16px 60px;
+    border-bottom: 1px solid rgba(196,181,160,0.3);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: var(--deep);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--rose); }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 400;
+    opacity: 0.75;
+    transition: opacity 0.2s, color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--rose);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--rose); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .lang-toggle {
+    display: flex;
+    gap: 6px;
+    margin-left: 20px;
+  }
+  .lang-btn {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border: 1px solid var(--light-taupe);
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .lang-btn.active {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: white;
+  }
+  .lang-btn:hover:not(.active) { border-color: var(--rose); color: var(--rose); cursor: pointer; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 80px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+    display: block;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--deep);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--taupe);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+  .hero-desc {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--muted);
+    max-width: 380px;
+    margin-bottom: 56px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+  .btn-primary {
+    background: var(--rose);
+    color: white;
+    padding: 16px 40px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--deep);
+    transform: translateX(-101%);
+    transition: transform 0.3s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-secondary {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.2s;
+  }
+  .btn-secondary::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+  .btn-secondary:hover { color: var(--rose); }
+  .btn-secondary:hover::after { transform: translateX(6px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(196,181,160,0.4);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--rose);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-wrap {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 0.3s forwards;
+  }
+  .hero-img-bg {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #E8D5CC 0%, #D4B5A8 30%, #C49080 60%, #8B6055 100%);
+    position: relative;
+  }
+  .hero-img-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='400' height='600' viewBox='0 0 400 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='200' cy='300' rx='160' ry='230' fill='rgba(255,255,255,0.08)'/%3E%3Cellipse cx='200' cy='280' rx='100' ry='160' fill='rgba(255,255,255,0.06)'/%3E%3C/svg%3E") center/cover;
+  }
+  .hero-decoration {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 2;
+  }
+  .hero-deco-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px;
+    opacity: 0.15;
+    line-height: 1;
+    color: white;
+  }
+  .hero-deco-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    letter-spacing: 4px;
+    opacity: 0.7;
+  }
+  .hero-overlay-tag {
+    position: absolute;
+    bottom: 60px;
+    right: 60px;
+    background: rgba(247,242,236,0.95);
+    padding: 20px 28px;
+    z-index: 3;
+  }
+  .tag-label {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .tag-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--deep);
+  }
+  .hero-line-deco {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: -1px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--light-taupe), transparent);
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 140px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    background: var(--warm-white);
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, #E0C8BF 0%, #C4A090 40%, #9A7060 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-main::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 120px; height: 120px;
+    background: var(--rose);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+  }
+  .badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .badge-text {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    line-height: 1.4;
+    margin-top: 3px;
+  }
+  .about-accent-line {
+    position: absolute;
+    top: 30px;
+    left: -30px;
+    width: 2px;
+    height: 60%;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .about-content { }
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 28px;
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+  .about-text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .certifications {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: var(--text);
+  }
+  .cert-item::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 140px 80px;
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .services::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,168,154,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .services-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .services-header .section-eyebrow { justify-content: center; }
+  .services-header .section-eyebrow::before { display: none; }
+  .services-header .section-eyebrow::after {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+  .services-header .section-title { color: var(--cream); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    padding: 50px 40px;
+    position: relative;
+    border: 1px solid rgba(196,181,160,0.12);
+    transition: all 0.4s ease;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--rose);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: rgba(212,168,154,0.08); border-color: rgba(196,181,160,0.25); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: rgba(212,168,154,0.12);
+    line-height: 1;
+    margin-bottom: 24px;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: rgba(212,168,154,0.2); }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+  .service-desc {
+    font-size: 13px;
+    line-height: 1.85;
+    color: rgba(196,181,160,0.7);
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .service-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 20px;
+    border-top: 1px solid rgba(196,181,160,0.15);
+  }
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--blush);
+  }
+  .price-duration {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(196,181,160,0.5);
+  }
+
+  /* PORTFOLIO */
+  .portfolio {
+    padding: 140px 80px;
+    background: var(--cream);
+  }
+  .portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 12px;
+  }
+  .portfolio-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .portfolio-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .portfolio-img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    transition: transform 0.6s cubic-bezier(.25,.46,.45,.94);
+  }
+  .portfolio-item:nth-child(1) .portfolio-img { min-height: 460px; }
+  .portfolio-item:hover .portfolio-img { transform: scale(1.06); }
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(44,31,26,0.8) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: white;
+    font-style: italic;
+  }
+
+  /* Gradient placeholders for portfolio */
+  .pf-1 { background: linear-gradient(135deg, #D4B5A8 0%, #A07060 100%); }
+  .pf-2 { background: linear-gradient(135deg, #C8A898 0%, #8B6050 100%); }
+  .pf-3 { background: linear-gradient(135deg, #DCC0B0 0%, #B08070 100%); }
+  .pf-4 { background: linear-gradient(135deg, #C0A090 0%, #906050 100%); }
+  .pf-5 { background: linear-gradient(135deg, #D8C0B0 0%, #A08070 100%); }
+
+  /* PROCESS */
+  .process {
+    padding: 140px 80px;
+    background: var(--warm-white);
+  }
+  .process-header { text-align: center; margin-bottom: 80px; }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--light-taupe), transparent);
+    z-index: 0;
+  }
+  .process-step {
+    text-align: center;
+    padding: 0 30px;
+    position: relative;
+    z-index: 1;
+  }
+  .step-icon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid var(--light-taupe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--rose);
+    font-weight: 300;
+    transition: all 0.3s;
+  }
+  .process-step:hover .step-icon {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: white;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 12px;
+  }
+  .step-text {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* BOOKING */
+  .booking {
+    padding: 140px 80px;
+    background: linear-gradient(135deg, var(--deep) 0%, #3D2520 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .booking::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(184,115,90,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .booking-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .booking-content .section-title { color: var(--cream); }
+  .booking-text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: rgba(196,181,160,0.75);
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+  .booking-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--blush);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: white; }
+  .contact-icon {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(196,181,160,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .booking-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(196,181,160,0.15);
+    padding: 50px;
+  }
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 36px;
+  }
+  .form-group {
+    margin-bottom: 24px;
+  }
+  .form-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(196,181,160,0.6);
+    margin-bottom: 10px;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(196,181,160,0.2);
+    color: var(--cream);
+    padding: 14px 18px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-select { cursor: pointer; }
+  .form-select option { background: var(--deep); }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(196,181,160,0.3); }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--blush);
+  }
+  .form-textarea { resize: none; height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    width: 100%;
+    background: var(--rose);
+    color: white;
+    border: none;
+    padding: 18px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--deep);
+    transform: translateX(-101%);
+    transition: transform 0.3s;
+  }
+  .form-submit:hover::before { transform: translateX(0); }
+  .form-submit span { position: relative; z-index: 1; }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 140px 80px;
+    background: var(--cream);
+    overflow: hidden;
+  }
+  .testimonials-header { text-align: center; margin-bottom: 70px; }
+  .testimonials-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testimonial-card {
+    padding: 40px;
+    background: var(--warm-white);
+    border: 1px solid rgba(196,181,160,0.25);
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    color: var(--blush);
+    opacity: 0.4;
+    position: absolute;
+    top: 20px; left: 28px;
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--text);
+    font-weight: 300;
+    margin-bottom: 28px;
+    padding-top: 36px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blush), var(--rose));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: white;
+    font-style: italic;
+  }
+  .author-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+  .author-city {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .stars {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    padding: 80px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    border-top: 1px solid rgba(196,181,160,0.1);
+  }
+  .footer-brand .nav-logo { font-size: 24px; display: block; margin-bottom: 20px; }
+  .footer-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(196,181,160,0.55);
+    font-weight: 300;
+    max-width: 240px;
+    margin-bottom: 28px;
+  }
+  .social-links { display: flex; gap: 12px; }
+  .social-link {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(196,181,160,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: rgba(196,181,160,0.5);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .social-link:hover {
+    border-color: var(--rose);
+    color: var(--rose);
+    background: rgba(184,115,90,0.1);
+  }
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(196,181,160,0.4);
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(196,181,160,0.6);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--blush); }
+  .footer-bottom {
+    background: var(--deep);
+    padding: 24px 80px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(196,181,160,0.08);
+  }
+  .footer-bottom p {
+    font-size: 11px;
+    color: rgba(196,181,160,0.3);
+    letter-spacing: 0.5px;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--light-taupe); }
+
+  /* MOBILE NAV */
+  .burger { display: none; }
+
+  /* SUCCESS TOAST */
+  .toast {
+    position: fixed;
+    bottom: 40px; right: 40px;
+    background: var(--rose);
+    color: white;
+    padding: 16px 28px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    z-index: 1000;
+    transform: translateX(200%);
+    transition: transform 0.4s cubic-bezier(.25,.46,.45,.94);
+  }
+  .toast.show { transform: translateX(0); }
+
+  @media (max-width: 1100px) {
+    nav { padding: 20px 40px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 120px 40px 80px; }
+    .hero-title { font-size: 56px; }
+    .about { grid-template-columns: 1fr; padding: 80px 40px; }
+    .about-img-wrap { display: none; }
+    .services { padding: 80px 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio { padding: 80px 40px; }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-item:nth-child(1) { grid-column: span 2; }
+    .process { padding: 80px 40px; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+    .booking { padding: 80px 40px; }
+    .booking-inner { grid-template-columns: 1fr; gap: 50px; }
+    .testimonials { padding: 80px 40px; }
+    .testimonials-track { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; padding: 60px 40px; gap: 40px; }
+    .footer-bottom { padding: 20px 40px; }
+    nav.scrolled { padding: 14px 40px; }
+    .nav-links { display: none; }
+    .burger { display: block; cursor: pointer; font-size: 24px; color: var(--text); background: none; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Elena <span>Sorokina</span></a>
+  <ul class="nav-links">
+    <li><a href="#about" data-ru="Обо мне" data-en="About">Обо мне</a></li>
+    <li><a href="#services" data-ru="Услуги" data-en="Services">Услуги</a></li>
+    <li><a href="#portfolio" data-ru="Портфолио" data-en="Portfolio">Портфолио</a></li>
+    <li><a href="#booking" data-ru="Записаться" data-en="Book Now">Записаться</a></li>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </ul>
+  <button class="burger" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span data-ru="Мастер перманентного макияжа" data-en="Permanent Makeup Artist">Мастер перманентного макияжа</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-ru="Красота" data-en="Beauty">Красота</span><br>
+      <em data-ru="в деталях" data-en="in details">в деталях</em>
+    </h1>
+    <p class="hero-subtitle" data-ru="Татуаж бровей, губ и стрелок" data-en="Brow, lip & eyeliner tattoo">Татуаж бровей, губ и стрелок</p>
+    <p class="hero-desc" data-ru="Создаю естественный перманентный макияж, который подчёркивает вашу индивидуальность. Каждая работа — это синтез техники, эстетики и заботы о клиенте." data-en="I create natural permanent makeup that enhances your individuality. Each work is a synthesis of technique, aesthetics and care for the client.">
+      Создаю естественный перманентный макияж, который подчёркивает вашу индивидуальность. Каждая работа — это синтез техники, эстетики и заботы о клиенте.
+    </p>
+    <div class="hero-cta">
+      <a href="#booking" class="btn-primary"><span data-ru="Записаться на консультацию" data-en="Book a Consultation">Записаться на консультацию</span></a>
+      <a href="#portfolio" class="btn-secondary"><span data-ru="Смотреть работы" data-en="View Portfolio">Смотреть работы</span></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">7+</span>
+        <div class="stat-label" data-ru="Лет опыта" data-en="Years of experience">Лет опыта</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">1200+</span>
+        <div class="stat-label" data-ru="Довольных клиентов" data-en="Happy clients">Довольных клиентов</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">15+</span>
+        <div class="stat-label" data-ru="Наград и сертификатов" data-en="Awards & certificates">Наград и сертификатов</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <div class="hero-img-bg">
+        <div class="hero-decoration">
+          <div class="hero-deco-icon">✦</div>
+          <div class="hero-deco-text">Permanent Makeup</div>
+        </div>
+      </div>
+      <div class="hero-overlay-tag">
+        <div class="tag-label" data-ru="Следующая запись" data-en="Next Appointment">Следующая запись</div>
+        <div class="tag-value" data-ru="Завтра · 11:00" data-en="Tomorrow · 11:00">Завтра · 11:00</div>
+      </div>
+    </div>
+    <div class="hero-line-deco"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img-wrap reveal">
+    <div class="about-img-main"></div>
+    <div class="about-badge">
+      <span class="badge-num">7+</span>
+      <div class="badge-text" data-ru="лет опыта" data-en="years exp.">лет опыта</div>
+    </div>
+    <div class="about-accent-line"></div>
+  </div>
+  <div class="about-content reveal">
+    <div class="section-eyebrow"><span data-ru="Обо мне" data-en="About Me">Обо мне</span></div>
+    <h2 class="section-title"><span data-ru="Ваш мастер" data-en="Your">Ваш мастер</span> — <em>Елена</em></h2>
+    <p class="about-text" data-ru="Я — сертифицированный мастер перманентного макияжа с опытом более 7 лет. Специализируюсь на технике пудровых бровей, акварельного татуажа губ и межресничного контура. Каждая процедура начинается с детальной консультации, во время которой мы подбираем форму и цвет с учётом ваших особенностей." data-en="I am a certified permanent makeup artist with over 7 years of experience. I specialize in powder brows, watercolor lip tattoo and lash line enhancement. Every procedure starts with a detailed consultation where we choose the shape and color to suit your features.">
+      Я — сертифицированный мастер перманентного макияжа с опытом более 7 лет. Специализируюсь на технике пудровых бровей, акварельного татуажа губ и межресничного контура. Каждая процедура начинается с детальной консультации, во время которой мы подбираем форму и цвет с учётом ваших особенностей.
+    </p>
+    <p class="about-text" data-ru="Работаю только с гипоаллергенными пигментами ведущих европейских брендов. Соблюдение санитарных норм и стерильность — мой абсолютный приоритет." data-en="I work exclusively with hypoallergenic pigments from leading European brands. Adherence to sanitary standards and sterility is my absolute priority.">
+      Работаю только с гипоаллергенными пигментами ведущих европейских брендов. Соблюдение санитарных норм и стерильность — мой абсолютный приоритет.
+    </p>
+    <div class="certifications">
+      <div class="cert-item" data-ru="Сертификат Perma Blend Academy, Берлин" data-en="Certificate — Perma Blend Academy, Berlin">Сертификат Perma Blend Academy, Берлин</div>
+      <div class="cert-item" data-ru="Обучение у Нади Хендерсон, Лондон" data-en="Training with Nadia Henderson, London">Обучение у Нади Хендерсон, Лондон</div>
+      <div class="cert-item" data-ru="Диплом по косметологии ВШКМ" data-en="Cosmetology Diploma — ВШКМ">Диплом по косметологии ВШКМ</div>
+      <div class="cert-item" data-ru="Победитель World Tattoo Awards 2023" data-en="Winner — World Tattoo Awards 2023">Победитель World Tattoo Awards 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div class="section-eyebrow" data-ru="Услуги" data-en="Services">Услуги</div>
+    <h2 class="section-title" style="color:var(--cream)"><span data-ru="Что я предлагаю" data-en="What I Offer">Что я </span><em data-ru="предлагаю" data-en="Offer">предлагаю</em></h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3 class="service-name" data-ru="Пудровые брови" data-en="Powder Brows">Пудровые брови</h3>
+      <p class="service-desc" data-ru="Мягкий пудровый эффект, имитирующий тон косметики. Идеален для жирной и смешанной кожи. Результат держится до 2–3 лет." data-en="Soft powder effect mimicking cosmetic tone. Ideal for oily and combination skin. Results last 2–3 years.">Мягкий пудровый эффект, имитирующий тон косметики. Идеален для жирной и смешанной кожи. Результат держится до 2–3 лет.</p>
+      <div class="service-price">
+        <span class="price-amount">от 12 000 ₽</span>
+        <span class="price-duration" data-ru="2.5–3 часа" data-en="2.5–3 hours">2.5–3 часа</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3 class="service-name" data-ru="Волосковые брови" data-en="Microblading">Волосковые брови</h3>
+      <p class="service-desc" data-ru="Имитация натуральных волосков. Ультранатуральный результат для нормальной и сухой кожи. Идеально для тех, кто хочет максимальной естественности." data-en="Natural hair stroke imitation. Ultra-natural results for normal and dry skin. Perfect for those seeking maximum naturalness.">Имитация натуральных волосков. Ультранатуральный результат для нормальной и сухой кожи. Идеально для тех, кто хочет максимальной естественности.</p>
+      <div class="service-price">
+        <span class="price-amount">от 10 000 ₽</span>
+        <span class="price-duration" data-ru="2–2.5 часа" data-en="2–2.5 hours">2–2.5 часа</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3 class="service-name" data-ru="Татуаж губ" data-en="Lip Tattoo">Татуаж губ</h3>
+      <p class="service-desc" data-ru="Акварельная техника или чёткий контур — подчёркнет форму и добавит свежести. Выравнивает пигментацию и визуально увеличивает объём." data-en="Watercolor technique or sharp contour — enhances shape and adds freshness. Evens out pigmentation and visually adds volume.">Акварельная техника или чёткий контур — подчёркнет форму и добавит свежести. Выравнивает пигментацию и визуально увеличивает объём.</p>
+      <div class="service-price">
+        <span class="price-amount">от 10 000 ₽</span>
+        <span class="price-duration" data-ru="2–3 часа" data-en="2–3 hours">2–3 часа</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <h3 class="service-name" data-ru="Межресничный контур" data-en="Lash Enhancement">Межресничный контур</h3>
+      <p class="service-desc" data-ru="Прокраска межресничного пространства — взгляд становится глубже и выразительнее. Незаметная процедура с долгосрочным эффектом." data-en="Lash line pigmentation — eyes appear deeper and more expressive. Subtle procedure with long-lasting effect.">Прокраска межресничного пространства — взгляд становится глубже и выразительнее. Незаметная процедура с долгосрочным эффектом.</p>
+      <div class="service-price">
+        <span class="price-amount">от 8 000 ₽</span>
+        <span class="price-duration" data-ru="1.5–2 часа" data-en="1.5–2 hours">1.5–2 часа</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <h3 class="service-name" data-ru="Коррекция" data-en="Touch-up">Коррекция</h3>
+      <p class="service-desc" data-ru="Обязательная процедура через 4–6 недель после первичного сеанса. Позволяет скорректировать форму, плотность и цвет после заживления." data-en="Mandatory procedure 4–6 weeks after the initial session. Allows correction of shape, density and color after healing.">Обязательная процедура через 4–6 недель после первичного сеанса. Позволяет скорректировать форму, плотность и цвет после заживления.</p>
+      <div class="service-price">
+        <span class="price-amount">от 3 500 ₽</span>
+        <span class="price-duration" data-ru="1–1.5 часа" data-en="1–1.5 hours">1–1.5 часа</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <h3 class="service-name" data-ru="Удаление татуажа" data-en="PMU Removal">Удаление татуажа</h3>
+      <p class="service-desc" data-ru="Безопасное лазерное удаление или осветление нежелательного перманентного макияжа. Консультация и индивидуальный подход обязательны." data-en="Safe laser removal or lightening of unwanted permanent makeup. Consultation and individual approach required.">Безопасное лазерное удаление или осветление нежелательного перманентного макияжа. Консультация и индивидуальный подход обязательны.</p>
+      <div class="service-price">
+        <span class="price-amount">от 5 000 ₽</span>
+        <span class="price-duration" data-ru="от 45 мин" data-en="from 45 min">от 45 мин</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-header reveal">
+    <div>
+      <div class="section-eyebrow"><span data-ru="Портфолио" data-en="Portfolio">Портфолио</span></div>
+      <h2 class="section-title"><span data-ru="Мои" data-en="My">Мои </span><em data-ru="работы" data-en="Works">работы</em></h2>
+    </div>
+    <a href="#booking" class="btn-secondary"><span data-ru="Записаться на процедуру" data-en="Book a Procedure">Записаться на процедуру</span></a>
+  </div>
+  <div class="portfolio-grid reveal">
+    <div class="portfolio-item">
+      <div class="portfolio-img pf-1" style="display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:rgba(255,255,255,0.5);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:48px;opacity:0.4;">✦</div>
+          <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-top:8px;opacity:0.5;" data-ru="Пудровые брови" data-en="Powder Brows">Пудровые брови</div>
+        </div>
+      </div>
+      <div class="portfolio-overlay"><span class="portfolio-label" data-ru="Пудровые брови" data-en="Powder Brows">Пудровые брови</span></div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-img pf-2" style="display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:rgba(255,255,255,0.5);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:36px;opacity:0.4;">✦</div>
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:6px;opacity:0.5;" data-ru="Татуаж губ" data-en="Lip Tattoo">Татуаж губ</div>
+        </div>
+      </div>
+      <div class="portfolio-overlay"><span class="portfolio-label" data-ru="Татуаж губ" data-en="Lip Tattoo">Татуаж губ</span></div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-img pf-3" style="display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:rgba(255,255,255,0.5);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:36px;opacity:0.4;">✦</div>
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:6px;opacity:0.5;" data-ru="Межресничный контур" data-en="Lash Enhancement">Межресничный контур</div>
+        </div>
+      </div>
+      <div class="portfolio-overlay"><span class="portfolio-label" data-ru="Межресничный контур" data-en="Lash Enhancement">Межресничный контур</span></div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-img pf-4" style="display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:rgba(255,255,255,0.5);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:36px;opacity:0.4;">✦</div>
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:6px;opacity:0.5;" data-ru="Волосковые брови" data-en="Microblading">Волосковые брови</div>
+        </div>
+      </div>
+      <div class="portfolio-overlay"><span class="portfolio-label" data-ru="Волосковые брови" data-en="Microblading">Волосковые брови</span></div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-img pf-5" style="display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:rgba(255,255,255,0.5);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:36px;opacity:0.4;">✦</div>
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:6px;opacity:0.5;" data-ru="Комплекс" data-en="Full Look">Комплекс</div>
+        </div>
+      </div>
+      <div class="portfolio-overlay"><span class="portfolio-label" data-ru="Комплексная работа" data-en="Full Look">Комплексная работа</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-header reveal">
+    <div class="section-eyebrow" style="justify-content:center;" data-ru="Как это работает" data-en="How It Works">Как это работает</div>
+    <h2 class="section-title"><em data-ru="Процесс" data-en="The Process">Процесс</em> <span data-ru="работы" data-en="explained">работы</span></h2>
+  </div>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="step-icon">01</div>
+      <h3 class="step-title" data-ru="Консультация" data-en="Consultation">Консультация</h3>
+      <p class="step-text" data-ru="Онлайн или очная встреча. Обсуждаем желаемый результат, анализируем тип кожи и форму лица, подбираем технику и пигмент." data-en="Online or in-person meeting. We discuss the desired result, analyze skin type and face shape, choose technique and pigment.">Онлайн или очная встреча. Обсуждаем желаемый результат, анализируем тип кожи и форму лица, подбираем технику и пигмент.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-icon">02</div>
+      <h3 class="step-title" data-ru="Дизайн" data-en="Design">Дизайн</h3>
+      <p class="step-text" data-ru="Прорисовываем форму вместе с вами до начала процедуры. Вы можете вносить правки — мы не начинаем без вашего одобрения." data-en="We draw the shape together before the procedure. You can make adjustments — we don't start without your approval.">Прорисовываем форму вместе с вами до начала процедуры. Вы можете вносить правки — мы не начинаем без вашего одобрения.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-icon">03</div>
+      <h3 class="step-title" data-ru="Процедура" data-en="Procedure">Процедура</h3>
+      <p class="step-text" data-ru="Работаю с анестезией. Полное соблюдение санитарных норм. Расходные материалы одноразовые. Комфорт клиента — приоритет." data-en="I work with anesthesia. Full compliance with sanitary standards. Single-use disposables. Client comfort is a priority.">Работаю с анестезией. Полное соблюдение санитарных норм. Расходные материалы одноразовые. Комфорт клиента — приоритет.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-icon">04</div>
+      <h3 class="step-title" data-ru="Уход и коррекция" data-en="Aftercare">Уход и коррекция</h3>
+      <p class="step-text" data-ru="Выдаю подробную инструкцию по заживлению. Через 4–6 недель — обязательная коррекция и финальная оценка результата." data-en="I provide detailed healing instructions. After 4–6 weeks — mandatory touch-up and final result assessment.">Выдаю подробную инструкцию по заживлению. Через 4–6 недель — обязательная коррекция и финальная оценка результата.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="testimonials-header reveal">
+    <div class="section-eyebrow" style="justify-content:center;" data-ru="Отзывы" data-en="Testimonials">Отзывы</div>
+    <h2 class="section-title"><span data-ru="Говорят" data-en="What clients">Говорят </span><em data-ru="клиенты" data-en="say">клиенты</em></h2>
+  </div>
+  <div class="testimonials-track reveal">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text" data-ru="Делала пудровые брови у Елены — это лучшее решение за последние годы. Просыпаешься с идеальными бровями. Форма подобрана идеально под моё лицо, цвет невероятно натуральный." data-en="I got powder brows from Elena — it's the best decision in years. You wake up with perfect brows. The shape is perfectly matched to my face, the color is incredibly natural.">Делала пудровые брови у Елены — это лучшее решение за последние годы. Просыпаешься с идеальными бровями. Форма подобрана идеально под моё лицо, цвет невероятно натуральный.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">А</div>
+        <div>
+          <div class="author-name">Анна К.</div>
+          <div class="author-city" data-ru="Москва" data-en="Moscow">Москва</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text" data-ru="Боялась делать татуаж губ — думала, будет слишком ярко. Елена всё объяснила, выбрали очень нежный оттенок. Результат — натуральные, чёткие, красивые губы. Рекомендую всем!" data-en="I was afraid of lip tattoo — thought it would be too bright. Elena explained everything, we chose a very delicate shade. The result — natural, defined, beautiful lips. I recommend to everyone!">Боялась делать татуаж губ — думала, будет слишком ярко. Елена всё объяснила, выбрали очень нежный оттенок. Результат — натуральные, чёткие, красивые губы. Рекомендую всем!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">М</div>
+        <div>
+          <div class="author-name">Мария Д.</div>
+          <div class="author-city" data-ru="Санкт-Петербург" data-en="Saint Petersburg">Санкт-Петербург</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text" data-ru="Профессионализм на высшем уровне. Стерильность, внимательность, индивидуальный подход. Делала межресничный контур — взгляд стал совсем другим. Уже записалась на коррекцию бровей!" data-en="Professionalism at the highest level. Sterility, attentiveness, individual approach. Had lash enhancement done — my gaze is completely different now. Already booked for brow correction!">Профессионализм на высшем уровне. Стерильность, внимательность, индивидуальный подход. Делала межресничный контур — взгляд стал совсем другим. Уже записалась на коррекцию бровей!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">О</div>
+        <div>
+          <div class="author-name">Ольга С.</div>
+          <div class="author-city" data-ru="Москва" data-en="Moscow">Москва</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <div class="booking-content reveal">
+      <div class="section-eyebrow" style="color:var(--gold)"><span data-ru="Онлайн-запись" data-en="Book Online">Онлайн-запись</span></div>
+      <h2 class="section-title"><span data-ru="Запишитесь" data-en="Book your">Запишитесь</span><br><em data-ru="на процедуру" data-en="appointment">на процедуру</em></h2>
+      <p class="booking-text" data-ru="Оставьте заявку, и я свяжусь с вами в течение 2 часов для подтверждения даты и времени. Первичная консультация — бесплатно." data-en="Leave a request and I will contact you within 2 hours to confirm the date and time. Initial consultation is free.">
+        Оставьте заявку, и я свяжусь с вами в течение 2 часов для подтверждения даты и времени. Первичная консультация — бесплатно.
+      </p>
+      <div class="booking-contacts">
+        <a href="tel:+79001234567" class="contact-link">
+          <div class="contact-icon">📞</div>
+          +7 (900) 123-45-67
+        </a>
+        <a href="https://t.me/elena_pmu" class="contact-link">
+          <div class="contact-icon">✈</div>
+          @elena_pmu
+        </a>
+        <a href="https://instagram.com/elena.pmu" class="contact-link">
+          <div class="contact-icon">◈</div>
+          @elena.pmu
+        </a>
+        <a href="mailto:elena@pmu-studio.ru" class="contact-link">
+          <div class="contact-icon">✉</div>
+          elena@pmu-studio.ru
+        </a>
+      </div>
+    </div>
+    <div class="booking-form reveal">
+      <h3 class="form-title" data-ru="Оставить заявку" data-en="Leave a Request">Оставить заявку</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" data-ru="Ваше имя" data-en="Your Name">Ваше имя</label>
+          <input type="text" class="form-input" id="nameInput" placeholder="Анна" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-ru="Телефон / Telegram" data-en="Phone / Telegram">Телефон / Telegram</label>
+          <input type="text" class="form-input" id="phoneInput" placeholder="+7 900 000 00 00" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-ru="Интересующая услуга" data-en="Service of Interest">Интересующая услуга</label>
+        <select class="form-select" id="serviceSelect">
+          <option value="" data-ru="Выберите услугу..." data-en="Select service...">Выберите услугу...</option>
+          <option data-ru="Пудровые брови" data-en="Powder Brows">Пудровые брови</option>
+          <option data-ru="Волосковые брови" data-en="Microblading">Волосковые брови</option>
+          <option data-ru="Татуаж губ" data-en="Lip Tattoo">Татуаж губ</option>
+          <option data-ru="Межресничный контур" data-en="Lash Enhancement">Межресничный контур</option>
+          <option data-ru="Коррекция" data-en="Touch-up">Коррекция</option>
+          <option data-ru="Консультация" data-en="Consultation">Консультация</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-ru="Удобное время" data-en="Preferred Time">Удобное время</label>
+        <input type="text" class="form-input" id="timeInput" data-placeholder-ru="Например: будни после 17:00" data-placeholder-en="E.g.: weekdays after 5pm" placeholder="Например: будни после 17:00" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-ru="Комментарий" data-en="Comment">Комментарий</label>
+        <textarea class="form-textarea" id="commentInput" data-placeholder-ru="Расскажите о своих пожеланиях..." data-placeholder-en="Tell me about your wishes..." placeholder="Расскажите о своих пожеланиях..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()"><span data-ru="Отправить заявку" data-en="Send Request">Отправить заявку</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo">Elena <span style="color:var(--rose)">Sorokina</span></a>
+    <p class="footer-desc" data-ru="Мастер перманентного макияжа. Естественная красота без компромиссов." data-en="Permanent makeup artist. Natural beauty without compromise.">Мастер перманентного макияжа. Естественная красота без компромиссов.</p>
+    <div class="social-links">
+      <a href="#" class="social-link" title="Instagram">◈</a>
+      <a href="#" class="social-link" title="Telegram">✈</a>
+      <a href="#" class="social-link" title="VK">V</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4 data-ru="Услуги" data-en="Services">Услуги</h4>
+    <ul class="footer-links">
+      <li><a href="#services" data-ru="Пудровые брови" data-en="Powder Brows">Пудровые брови</a></li>
+      <li><a href="#services" data-ru="Волосковые брови" data-en="Microblading">Волосковые брови</a></li>
+      <li><a href="#services" data-ru="Татуаж губ" data-en="Lip Tattoo">Татуаж губ</a></li>
+      <li><a href="#services" data-ru="Межресничный контур" data-en="Lash Enhancement">Межресничный контур</a></li>
+      <li><a href="#services" data-ru="Коррекция" data-en="Touch-up">Коррекция</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4 data-ru="Навигация" data-en="Navigation">Навигация</h4>
+    <ul class="footer-links">
+      <li><a href="#about" data-ru="Обо мне" data-en="About">Обо мне</a></li>
+      <li><a href="#portfolio" data-ru="Портфолио" data-en="Portfolio">Портфолио</a></li>
+      <li><a href="#process" data-ru="Процесс" data-en="Process">Процесс</a></li>
+      <li><a href="#reviews" data-ru="Отзывы" data-en="Testimonials">Отзывы</a></li>
+      <li><a href="#booking" data-ru="Записаться" data-en="Book Now">Записаться</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4 data-ru="Контакты" data-en="Contact">Контакты</h4>
+    <ul class="footer-links">
+      <li><a href="tel:+79001234567">+7 (900) 123-45-67</a></li>
+      <li><a href="https://t.me/elena_pmu">Telegram</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="mailto:elena@pmu-studio.ru">elena@pmu-studio.ru</a></li>
+      <li style="color:rgba(196,181,160,0.4);font-size:12px;margin-top:8px;" data-ru="Москва, по записи" data-en="Moscow, by appointment">Москва, по записи</div></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p data-ru="© 2025 Elena Sorokina PMU Studio. Все права защищены." data-en="© 2025 Elena Sorokina PMU Studio. All rights reserved.">© 2025 Elena Sorokina PMU Studio. Все права защищены.</p>
+  <p data-ru="Сайт-визитка мастера перманентного макияжа" data-en="Permanent Makeup Artist Website">Сайт-визитка мастера перманентного макияжа</p>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" data-ru="✓ Заявка отправлена! Свяжусь с вами в течение 2 часов." data-en="✓ Request sent! I'll contact you within 2 hours.">✓ Заявка отправлена! Свяжусь с вами в течение 2 часов.</div>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a,button,.portfolio-item,.service-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2)'; ring.style.transform = 'translate(-50%,-50%) scale(1.5)'; ring.style.opacity = '0.8'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '0.5'; });
+});
+
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// LANGUAGE
+let currentLang = 'ru';
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+  // Update select options
+  document.querySelectorAll('select option').forEach(opt => {
+    if(opt.getAttribute('data-' + lang)) opt.textContent = opt.getAttribute('data-' + lang);
+  });
+  // Update input placeholders
+  document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(el => {
+    el.placeholder = el.getAttribute('data-placeholder-' + lang);
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  // Toast
+  const toast = document.getElementById('toast');
+  toast.textContent = toast.getAttribute('data-' + lang);
+}
+
+// FORM
+function submitForm() {
+  const name = document.getElementById('nameInput').value.trim();
+  const phone = document.getElementById('phoneInput').value.trim();
+  if(!name || !phone) {
+    const msg = currentLang === 'ru' ? 'Пожалуйста, заполните имя и телефон' : 'Please fill in your name and phone';
+    alert(msg);
+    return;
+  }
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+  document.getElementById('nameInput').value = '';
+  document.getElementById('phoneInput').value = '';
+  document.getElementById('timeInput').value = '';
+  document.getElementById('commentInput').value = '';
+  document.getElementById('serviceSelect').selectedIndex = 0;
+}
+
+// SMOOTH NAV
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  if(links) {
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'fixed';
+    links.style.top = '70px';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'rgba(247,242,236,0.98)';
+    links.style.padding = '30px 40px';
+    links.style.gap = '20px';
+    links.style.zIndex = '99';
+    links.style.backdropFilter = 'blur(12px)';
+  }
+}
+</script>
+</body>
+</html>
